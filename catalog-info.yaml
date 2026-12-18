@@ -1,0 +1,19 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: gitlab-blob-test
+  description: Test system for GitLab /-/blob/ source locations
+spec:
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: gitlab-blob-testproject
+  annotations:
+    backstage.io/source-location: url:https://gitlab.apiiro.com/talfin/testproject/-/blob/master/
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+  system: gitlab-blob-test
